@@ -125,6 +125,7 @@ technical problems and their fixes, non-obvious decisions and why they were made
 behavioral corrections after Claude did something wrong. Updated continuously — never a one-time setup.]
 
 - **Biome format validation command:** The installed Biome CLI does not support `biome format --check`. Use `biome check . --formatter-enabled=true --linter-enabled=false --organize-imports-enabled=false` when the workflow needs formatter-only validation.
+- **Expo local state must be untracked, not just ignored:** `expo-doctor` continues to fail the common setup check if files inside `.expo/` are still tracked in Git. Add `.expo/` to `.gitignore` and remove any tracked `.expo` files from the index.
 - **[Problem / Decision / Quirk]:** [What happened, what was decided, and why]
 
 ---

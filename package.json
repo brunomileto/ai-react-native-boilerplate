@@ -8,24 +8,33 @@
     "setup": "pnpm install",
     "dev": "expo start",
     "typecheck": "tsc --noEmit",
-    "check": "pnpm run typecheck",
+    "check": "pnpm run fmt:check && pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run doctor",
     "install-hooks": "bash scripts/install-hooks.sh",
     "lint": "biome lint .",
     "fmt": "biome format . --write",
-    "fmt:check": "biome check . --formatter-enabled=true --linter-enabled=false --organize-imports-enabled=false"
+    "fmt:check": "biome check . --formatter-enabled=true --linter-enabled=false --organize-imports-enabled=false",
+    "test": "jest",
+    "doctor": "expo-doctor"
   },
   "dependencies": {
     "expo": "~53.0.0",
     "expo-status-bar": "~2.2.3",
     "react": "19.0.0",
-    "react-native": "0.79.5"
+    "react-native": "0.79.6"
   },
   "devDependencies": {
-    "@biomejs/biome": "^1.9.4",
     "@babel/core": "^7.25.2",
+    "@biomejs/biome": "^1.9.4",
+    "@testing-library/react-native": "^13.3.3",
+    "@types/jest": "^29.5.14",
     "@types/node": "^22.13.10",
     "@types/react": "~19.0.10",
-    "babel-preset-expo": "~13.2.3",
+    "babel-preset-expo": "~13.0.0",
+    "expo-doctor": "^1.18.14",
+    "jest": "^29.7.0",
+    "jest-expo": "^53.0.14",
+    "react-test-renderer": "^19.0.0",
+    "ts-node": "^10.9.2",
     "tsx": "^4.19.3",
     "typescript": "~5.8.3"
   }
