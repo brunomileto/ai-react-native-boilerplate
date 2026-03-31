@@ -9,7 +9,10 @@
     "dev": "expo start",
     "typecheck": "tsc --noEmit",
     "check": "pnpm run typecheck",
-    "install-hooks": "bash scripts/install-hooks.sh"
+    "install-hooks": "bash scripts/install-hooks.sh",
+    "lint": "biome lint .",
+    "fmt": "biome format . --write",
+    "fmt:check": "biome check . --formatter-enabled=true --linter-enabled=false --organize-imports-enabled=false"
   },
   "dependencies": {
     "expo": "~53.0.0",
@@ -18,9 +21,12 @@
     "react-native": "0.79.5"
   },
   "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
     "@babel/core": "^7.25.2",
+    "@types/node": "^22.13.10",
     "@types/react": "~19.0.10",
     "babel-preset-expo": "~13.2.3",
+    "tsx": "^4.19.3",
     "typescript": "~5.8.3"
   }
 }

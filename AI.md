@@ -124,6 +124,7 @@ Hard constraints — things AI must never do regardless of what it's asked. Exam
 technical problems and their fixes, non-obvious decisions and why they were made, external API quirks,
 behavioral corrections after Claude did something wrong. Updated continuously — never a one-time setup.]
 
+- **Biome format validation command:** The installed Biome CLI does not support `biome format --check`. Use `biome check . --formatter-enabled=true --linter-enabled=false --organize-imports-enabled=false` when the workflow needs formatter-only validation.
 - **[Problem / Decision / Quirk]:** [What happened, what was decided, and why]
 
 ---
