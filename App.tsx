@@ -6,7 +6,7 @@ export default function App(): React.JSX.Element {
     <View style={styles.container}>
       <Text style={styles.title}>AI React Native Boilerplate</Text>
       <Text style={styles.subtitle}>
-        Minimal Expo shell ready for the workflow layer.
+        Minimal Expo root shell ready for workflow checks.
       </Text>
       <StatusBar style="auto" />
     </View>
