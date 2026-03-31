@@ -1,4 +1,4 @@
-.PHONY: setup check dev
+.PHONY: setup check dev install-hooks
 
 setup:
 	pnpm run setup
@@ -8,3 +8,6 @@ check:
 
 dev:
 	pnpm run dev
+
+install-hooks:
+	pnpm run install-hooks
