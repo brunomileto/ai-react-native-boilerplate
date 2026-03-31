@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# uv / virtualenv
+.venv/
+.uv/
+
+# Distribution / packaging
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Tests / coverage
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.tox/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# uv.lock is intentionally committed — do not add it here
+
+# Claude Code — ignore local state, but commit agents (they are part of the boilerplate)
+.claude/*
+!.claude/agents/
+
+# SonarQube
+.sonar/
+.scannerwork/
+coverage.xml
+
+# Local environment (contains secrets — copy .env.example to .env and fill in)
+.env
+
+node_modules/

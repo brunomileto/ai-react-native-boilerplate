@@ -2,15 +2,15 @@
 
 ## What Is Being Built
 
-This repo should be converted from a Python-oriented AI workflow scaffold into an Expo-first React Native + TypeScript boilerplate whose primary value is development discipline, not application architecture.
+This repo should be converted from a Python-oriented AI workflow scaffold into an Expo-first React Native + TypeScript boilerplate whose primary value is an AI-disciplined development workflow for real downstream projects, not product-specific application architecture.
 
-The repo must be usable directly as a GitHub template or plain clone. It should ship a minimal but runnable Expo app shell, then wrap that shell in the same style of workflow infrastructure the Python boilerplate uses today: `make` commands, local git hooks, quality gates, AI project-memory docs, and post-commit refactor review.
+The repo must be usable directly as a GitHub template or plain clone. It should ship a minimal but runnable Expo app shell at the repo root, then wrap that shell in the same style of workflow infrastructure the Python boilerplate uses today: `make` commands, local git hooks, quality gates, AI project-memory docs, and post-commit refactor review.
 
 The boilerplate must not prescribe product-level app structure such as navigation, auth, API layers, state management, or design systems. Those decisions belong to each downstream app.
 
 ## Why
 
-The goal is to reproduce the level of rigor described in [docs/ai-dev-workflow-reference.md](/home/mileto/dev/ai-react-native-boilerplate/docs/ai-dev-workflow-reference.md) for a TypeScript React Native stack, while preserving the operational model of the Python version described in [AI-python.md](/home/mileto/dev/ai-react-native-boilerplate/AI-python.md).
+The goal is to reproduce the level of rigor described in [docs/ai-dev-workflow-reference.md](/home/mileto/dev/ai-react-native-boilerplate/docs/ai-dev-workflow-reference.md) for an Expo-first TypeScript React Native stack, while preserving the operational model of the Python version described in [AI-python.md](/home/mileto/dev/ai-react-native-boilerplate/AI-python.md).
 
 That means:
 
@@ -38,13 +38,13 @@ This design does not cover:
 The repo should be organized around four layers:
 
 1. `Expo app shell`
-   A minimal runnable Expo application in TypeScript. Its only responsibility is proving the template boots, typechecks, lints, and tests correctly.
+   A minimal runnable Expo application in TypeScript that lives at the repo root. Its only responsibility is proving the template boots, typechecks, lints, and tests correctly.
 
 2. `Quality pipeline`
    A Make-driven command surface that exposes stable top-level commands such as `make setup`, `make check`, `make lint`, `make fmt`, `make test`, `make audit`, `make security`, `make refactor-check`, and `make install-hooks`. These commands wrap the underlying JS/TS toolchain so the workflow remains easy to remember and consistent with the Python boilerplate.
 
 3. `Workflow enforcement`
-   Local git hooks and repo scripts that enforce pre-commit quality gates and post-commit accumulated-diff refactor review.
+   Local git hooks and repo-local scripts that enforce pre-commit quality gates and post-commit accumulated-diff refactor review.
 
 4. `Project memory and templates`
    `CLAUDE.md.template`, `AI.md`, and supporting docs that tell future AI sessions how the project is meant to be worked on and where the constraints live.
@@ -69,7 +69,7 @@ after commit
 → AI refactor review when threshold is hit
 ```
 
-The core architectural rule is that this repo is a quality-enforced Expo skeleton, not an app starter kit with product opinions.
+The core architectural rule is that this repo is a quality-enforced Expo starter for real downstream projects, not a monorepo scaffold or an app starter kit with product opinions.
 
 ## Component Breakdown
 
@@ -82,7 +82,7 @@ The boilerplate should include the smallest viable Expo + TypeScript app surface
 - minimal testable component or screen
 - minimal Expo configuration files
 
-This app shell exists only to validate the workflow. It should not establish project-specific conventions beyond basic TypeScript and Expo correctness.
+This app shell exists to anchor the workflow in a real Expo app package that downstream teams can use directly. It should not establish project-specific conventions beyond basic TypeScript and Expo correctness.
 
 ### 2. pnpm Package Management Layer
 
@@ -97,6 +97,8 @@ This affects:
 - any setup or initialization scripts
 
 The command interface should keep `make` as the outer UX, but `pnpm` is the underlying package manager.
+
+The repo should start as a single-package project, not a `pnpm` workspace. The root `package.json` is the actual Expo app package and the authoritative owner of runtime and tooling dependencies. Repo-local workflow scripts live inside the project as infrastructure files, not as separate workspace packages.
 
 ### 3. Make-Driven Command Surface
 
@@ -152,6 +154,8 @@ The repo should provide setup logic that:
 - prepares optional heavy tooling if supported
 
 This script exists to reduce setup mistakes and make the boilerplate reproducible.
+
+The setup flow should preserve normal Expo ergonomics for downstream projects. Commands such as `expo install` and ordinary root-level `pnpm add` usage should work without workspace-root special cases.
 
 ### 7. AI Context Package
 
@@ -281,6 +285,7 @@ General configuration rules:
 The design depends on strict boundaries:
 
 - the Expo app shell proves the workflow works but does not define downstream app architecture
+- the repo root is the downstream Expo app package, not a placeholder workspace container
 - workflow scripts enforce discipline but do not exempt themselves from quality gates
 - `make` is the stable user-facing interface; underlying JS tools can change behind it if needed
 - deep analysis is part of the architecture, but can be advisory if the infrastructure cost is high
@@ -375,8 +380,9 @@ Known constraints for this design:
 
 - the current repo still contains Python-oriented structure and scripts, so the migration must intentionally replace or retire Python-specific workflow assumptions rather than layering TypeScript on top of them
 - the repo is not currently a git repository in this workspace snapshot, so any commit-oriented automation should be designed for git use but cannot be validated through local commit history during design
-- Expo is required as the development center
+- Expo is required as the development center and default downstream runtime
 - `pnpm` is required as the package manager
+- the default generated project should remain a single-package Expo repo unless a real multi-package need appears later
 - GitHub Actions are out of scope as the primary enforcement path
 - the repo must stay tooling-focused and avoid embedding product-level app architecture
 
@@ -385,11 +391,12 @@ Known constraints for this design:
 This design succeeds if the resulting repo:
 
 - is cloneable or usable as a GitHub template
-- starts as a minimal runnable Expo + TypeScript project
+- starts as a minimal runnable Expo + TypeScript project at the repo root
 - exposes a Python-like Make-based workflow surface
 - enforces local quality gates through hooks and scripts
 - preserves the accumulated-diff AI refactor-review model
 - provides AI-readable project memory tailored to Expo/TypeScript
+- preserves normal Expo package-management ergonomics for downstream teams
 - remains intentionally unopinionated about downstream app architecture
 
 ## Non-Goals
